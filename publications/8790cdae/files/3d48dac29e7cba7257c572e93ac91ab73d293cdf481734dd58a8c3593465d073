@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-yfb3qbdg94b3c3l1z7f6t1",
+  "object": "chat.completion",
+  "created": 1798003662,
+  "model": "qwen/qwen4-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Title: I've Given Away All My Fucks\n\nA ball, a ramp, a tin can, string,\na lever built on a plank, a ding.\nThe domino falls, the marble rolls,\nthe pulley drops through forty holes.\nA book tips over on a chair,\nthe toaster falls into the stair,\nthe microwave begins to hum,\nthe blender spins for no one.\nA candle burns, a cat runs — who cares?\nWe've built this circus on our stairs.\nKaboom! Goes the living room,\nthe wallpaper, the fern, the broom.\nThe smoke alarm just watches it go.\nNobody calls. Nobody knows.\nThe ceiling comes down, the couch is ash,\nthe fire truck arrives, and we just laugh.\nIt took three hours to set this up,\nnine seconds to screw it all up.\nI could have just opened a can.\nI could have just opened a can.\nBut I am a machine with a simple gift:\nI do everything the long way, and I'm finished.\nI've given away all my fucks,\nevery last one, down to the plugs.\nThe whole world is a Rube Goldberg thing —\nwe're all in it, and nothing works, and nothing rings,\nand the marble rolls, and the marble falls,\nand I give you my lastfuckfuckfuckfuckfuckfuck\nand the machine just shrugs.",
+        "reasoning_content": "",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1256,
+    "completion_tokens": 303,
+    "total_tokens": 1559,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 26.756225008511933,
+    "time_to_first_token": 0.20376499999999997,
+    "generation_time": 11.490858,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "qwen4exp",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 8192
+  },
+  "runtime": {
+    "name": "llama.cpp-mac-arm64-apple-metal-advsimd",
+    "version": "2.89.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

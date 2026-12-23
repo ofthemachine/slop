@@ -1,0 +1,52 @@
+{
+  "answered": "qwen/qwen4-35b-a3b",
+  "asked": "qwen/qwen4-35b-a3b",
+  "engine": {
+    "name": "llama.cpp-mac-arm64-apple-metal-advsimd",
+    "version": "2.89.0"
+  },
+  "file": {
+    "publisher": "qwen",
+    "selected_variant": "qwen/qwen4-35b-a3b@q4_k_m",
+    "size_bytes": 36981193077
+  },
+  "loaded": [
+    {
+      "context_checkpoints": 4,
+      "context_length": 8192,
+      "eval_batch_size": 512,
+      "flash_attention": "auto",
+      "lazy_mode": "auto",
+      "num_experts": 8,
+      "offload_kv_cache_to_gpu": true,
+      "parallel": 2,
+      "physical_batch_size": 512,
+      "reasoning_budget_message": "",
+      "speculative_draft_max_tokens": 3,
+      "speculative_draft_min_continue_probability": 0,
+      "speculative_draft_min_tokens": 0,
+      "speculative_draft_model": "",
+      "speculative_draft_mtp": false,
+      "speculative_draft_simple": false
+    }
+  ],
+  "model": {
+    "arch": "qwen4exp",
+    "context_length": 8192,
+    "format": "gguf",
+    "quant": "Q4_K_M"
+  },
+  "weights": {
+    "files": [
+      {
+        "name": "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+      },
+      {
+        "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+        "sha256": "af28c20c2a8a0f2f1779f0bef109178724cac9c6c257e17d2e178c217c55e26a"
+      }
+    ],
+    "known_by": "published, not measured: huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF. The two files come within 179,253 bytes of the size the server reports. Hash the files on the server to be sure."
+  }
+}

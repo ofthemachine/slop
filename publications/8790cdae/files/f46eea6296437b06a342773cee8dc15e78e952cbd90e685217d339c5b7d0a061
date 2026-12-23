@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "name": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+    },
+    {
+      "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "sha256": "af28c20c2a8a0f2f1779f0bef109178724cac9c6c257e17d2e178c217c55e26a"
+    }
+  ],
+  "known_by": "published, not measured: huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF. The two files come within 179,253 bytes of the size the server reports. Hash the files on the server to be sure."
+}
