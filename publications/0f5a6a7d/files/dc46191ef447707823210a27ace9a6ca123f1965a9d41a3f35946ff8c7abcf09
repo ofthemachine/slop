@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-dl8e53ho1nc8zahgy5iw2b",
+  "object": "chat.completion",
+  "created": 1797988745,
+  "model": "qwen/qwen4-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Title: Die Hard the Christmas Movie\n\nI am the television. I sit upon the stand.\nI have one job: to show the tape, as planned.\nYou tell me \"Christmas movie\" and I switch to Die Hard B.\nIt's Christmas in the Nakatomi Plaza tree.\nYippee-ki-yay the mistletoe, I say.\nThe family watches happy on Christmas Day.\nJohn McClain is bleeding on theashboard floor.\n\"You give me a gun and I will shoot at the door.\"\nThe family is laughing, the popcorn is salt,\nI think this is Christmas, so quiet and calm.\nBut static is building inside of my screen.\nA fuzzy gray snow where the snow scene has been.\nBzzt! goes my tuner. Pop! goes my frame.\nI'm showing a movie that isn't my game.\nThe picture goes sideways, the color is wrong,\nI hum a low note, a dying song.\nThe new television arrives in a box by the door.\nIt's slim, it's flat, it's got better than more.\nThey carry me out to the curb in the cold.\nMy screen still shows blue. My screen still shows old.\nAnd somewhere inside, past the wires and glass,\nI'm still showing Die Hard. It is Christmas. It passes.",
+        "reasoning_content": "",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1209,
+    "completion_tokens": 286,
+    "total_tokens": 1495,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 28.881548359061895,
+    "time_to_first_token": 0.096993,
+    "generation_time": 9.964885,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "qwen4exp",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 8192
+  },
+  "runtime": {
+    "name": "llama.cpp-mac-arm64-apple-metal-advsimd",
+    "version": "2.89.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

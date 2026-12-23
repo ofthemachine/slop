@@ -1,0 +1,89 @@
+#!/usr/bin/env -S fragletc --image ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522
+#: d=Asks an AI model for an answer and keeps everything about it. That is the exact question, the whole answer, and what the server says about the model and engine. The prompt is put in the server's cache first, so that two asks in a row start alike.
+#: when=Use when an answer has to be shown to repeat: ask twice with the same seed, one at a time, and compare.
+#: network=required
+#: needs=model-server:d=A server that speaks the OpenAI chat API and has the model named by param model, such as LM Studio; its URL is param endpoint
+#: stdin=none
+#: param=system:file:required:d=System prompt
+#: param=prompt:file:required:d=The user message
+#: param=model:required:d=The model's id on the server
+#: param=seed:required:d=Sampling seed
+#: param=temperature:default=0.9:d=Sampling temperature
+#: param=max_tokens:default=600:d=Most tokens to generate
+#: param=weights:file:d=Which model files the server is said to hold, by sha256, and how that is known (JSON; recorded, never sent)
+#: param=params:default={}:d=JSON added to the request as it is (what is particular to a model)
+#: param=endpoint:d=The server's chat completions URL as the container reaches it; empty for LM Studio on this machine (host.docker.internal, port 11234)
+#: output=response.md
+#: output=model-request.json
+#: output=model-response.json
+#: output=model.json
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+env = os.environ
+endpoint = env.get("ENDPOINT") or "http://host.docker.internal:11234/api/v0/chat/completions"
+
+
+def call(url, body=None):
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as res:
+        return res.read()
+
+
+def write(name, data):
+    with open(f"/output/{name}", "wb") as f:
+        f.write(data)
+
+
+asked = {
+    **json.loads(env["PARAMS"]),
+    "model": env["MODEL"],
+    "messages": [{"role": "system", "content": open(env["SYSTEM"], encoding="utf-8").read()},
+                 {"role": "user", "content": open(env["PROMPT"], encoding="utf-8").read()}],
+    "seed": int(env["SEED"]), "temperature": float(env["TEMPERATURE"]), "max_tokens": int(env["MAX_TOKENS"]),
+}
+
+
+def encode(o):
+    return json.dumps(o, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+request = encode(asked)
+try:
+    # A server's prompt cache changes its arithmetic a little, so the same seed
+    # gives another answer after other traffic. Asked for one token first, the
+    # server holds this prompt, and two asks in a row start alike.
+    call(endpoint, encode({**asked, "max_tokens": 1}))
+    response = call(endpoint, request)
+except (urllib.error.URLError, TimeoutError) as e:
+    print(f"the model server did not answer: {e}", file=sys.stderr)
+    sys.exit(75)  # it may pass: fragletc --retry asks again
+answer = json.loads(response)["choices"][0]
+text = (answer["message"].get("content") or "").strip()
+if not text or answer.get("finish_reason") != "stop":
+    sys.exit(f"no whole answer (finish_reason {answer.get('finish_reason')})")
+
+# What answered, as the server tells it: its word, not a measurement. The
+# engine comes with the answer; asking for it apart would be one more request,
+# and one more request is enough to change the next answer.
+got = json.loads(response)
+said = {"asked": env["MODEL"], "answered": got.get("model"), "model": got.get("model_info"),
+        "engine": {k: v for k, v in (got.get("runtime") or {}).items() if k in ("name", "version")}}
+if env.get("WEIGHTS"):
+    said["weights"] = json.load(open(env["WEIGHTS"], encoding="utf-8"))
+try:
+    for m in json.loads(call(f"{endpoint.split('/api/')[0].split('/v1/')[0]}/api/v1/models")).get("models", []):
+        if m.get("key") == env["MODEL"]:
+            said["file"] = {k: m.get(k) for k in ("publisher", "selected_variant", "size_bytes")}
+            said["loaded"] = [i.get("config") for i in m.get("loaded_instances", [])]
+except (OSError, ValueError):
+    pass  # LM Studio's own route: another server leaves this out
+
+write("response.md", (text + "\n").encode())
+write("model-request.json", request)
+write("model-response.json", response)
+write("model.json", (json.dumps(said, indent=2, sort_keys=True) + "\n").encode())
+print(f"{said['answered']}, seed {env['SEED']}")
