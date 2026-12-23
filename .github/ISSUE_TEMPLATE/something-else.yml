@@ -1,0 +1,24 @@
+name: Suggest another kind of slop
+description: A chart, a tiny investigation, a very short play. Tell us what should exist and what would make its record worth reading.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would it be?
+      description: Describe one finished example, not the whole category.
+      placeholder: Someone asks which month has the most fog. Programs fetch the weather records and draw a chart, and an AI writes one paragraph about it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How would it be made?
+      description: Optional. Roughly which parts are ordinary programs, which need an AI, and where the facts come from.
+  - type: input
+    id: example
+    attributes:
+      label: Seen something like it?
+      description: Optional. A link.
+      placeholder: https://

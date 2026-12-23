@@ -1,0 +1,35 @@
+name: Something is wrong
+description: A piece that shouldn't be up, a missing AI label, a record that doesn't check out, or a page that's broken.
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. If a piece contains someone's private details, link to it without repeating them here.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The page it's on.
+      placeholder: https://slop.ofthemachine.com/p/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - This piece shouldn't be published
+        - The AI label is missing or wrong
+        - The record doesn't check out
+        - The page is broken or hard to use
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see?
+    validations:
+      required: true

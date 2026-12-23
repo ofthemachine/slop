@@ -1,0 +1,40 @@
+[
+  {
+    "name": "a scene: one level",
+    "plan": {"title": "Movie night", "steps": [
+      {"id": "dim", "to": "lights", "tool": "hue-set", "params": {"hex": {"lit": "#ffd6aa"}}},
+      {"id": "tv", "to": "tv", "tool": "power", "params": {"on": {"lit": "true"}}}
+    ]},
+    "levels": [["dim", "tv"]],
+    "edges": []
+  },
+  {
+    "name": "a sequence: a file and a text edge, and an input",
+    "plan": {"title": "A poem", "inputs": [{"name": "subject"}], "reply": "write.draft", "steps": [
+      {"id": "frame", "to": "poetry", "tool": "frame", "params": {"draft": {"ref": "write.draft"}, "voice": {"ref": "write.stdout"}}},
+      {"id": "write", "to": "poetry", "tool": "write", "params": {"subject": {"ref": "input.subject"}, "style": {"lit": "haiku"}}}
+    ]},
+    "levels": [["write"], ["frame"]],
+    "edges": [
+      {"step": "frame", "param": "draft", "from": "write", "what": "draft"},
+      {"step": "frame", "param": "voice", "from": "write", "what": "stdout"},
+      {"step": "write", "param": "subject", "from": "input", "what": "subject"}
+    ]
+  },
+  {
+    "name": "a diamond",
+    "plan": {"title": "Diamond", "steps": [
+      {"id": "a", "to": "x", "tool": "t"},
+      {"id": "b", "to": "x", "tool": "t", "params": {"p": {"ref": "a.out"}}},
+      {"id": "c", "to": "x", "tool": "t", "params": {"p": {"ref": "a.out"}}},
+      {"id": "d", "to": "x", "tool": "t", "params": {"l": {"ref": "b.out"}, "r": {"ref": "c.out"}}}
+    ]},
+    "levels": [["a"], ["b", "c"], ["d"]],
+    "edges": [
+      {"step": "b", "param": "p", "from": "a", "what": "out"},
+      {"step": "c", "param": "p", "from": "a", "what": "out"},
+      {"step": "d", "param": "l", "from": "b", "what": "out"},
+      {"step": "d", "param": "r", "from": "c", "what": "out"}
+    ]
+  }
+]

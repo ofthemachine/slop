@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-i9z93wjdlw5xvg7pq08aq",
+  "object": "chat.completion",
+  "created": 1797968780,
+  "model": "qwen/qwen4-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Title: The Vacuum and Gary\n\nI am the vacuum. I wake at eight.\nI eat the rug. I eat the grate.\nWhirrr. Whoosh. The motor groans.\nI swallow everything it owns.\n\nI came for Gary, cold on the tile,\na cold-blooded king who'd staged a while.\nI aimed my nozzle at his back—\nGary opened one eye, then two.\nGary stretched. Gary ate YOU.\n\nHe walked inside the exhaust vent,\na shed-skin lizard, content.\nHe filled the bag. He owned the dust.\nHe purled from in there, a lizard must.\n\nThe bag is full. The bag is His.\nHe owns the dust. He owns the missus.\nI hauled the vacuum to the curb today.\nGary sat on it. Gary won. Gary stayed.\nThe vacuum is gone. Gary is the lizard king of ash.\nHe blinks his cold eye. He does not sing.",
+        "reasoning_content": "",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1483,
+    "completion_tokens": 212,
+    "total_tokens": 1695,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 28.870793484340812,
+    "time_to_first_token": 0.098513,
+    "generation_time": 7.406937,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "qwen4exp",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 8192
+  },
+  "runtime": {
+    "name": "llama.cpp-mac-arm64-apple-metal-advsimd",
+    "version": "2.89.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

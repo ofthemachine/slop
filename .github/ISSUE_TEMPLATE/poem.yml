@@ -1,0 +1,72 @@
+# A request for one kind of slop. To add another kind, see .github/REQUESTS.md.
+# The program that writes the prompt reads answers by their label ("Machine", "Must include"), so changing
+# a label here changes what the poet is told. An id only names a field in links:
+#   /issues/new?template=poem.yml&machine=Smoke+detector&subject=The+3+a.m.+chirp
+name: Ask for a poem
+description: Name a machine and tell us what's on its mind. An AI writes it, a person approves it, and the whole record is published.
+title: "Poem: "
+labels: ["poem:request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the first three answers are needed. Short and specific works best: "a printer that can smell a deadline" beats "a poem about technology".
+
+        **What happens next:** a person reads your request. If they say yes, an AI writes a draft, and nothing is published until a person approves that too. It may take a while, and not every request gets made.
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: Whose poem is it? Any everyday machine will do.
+      placeholder: Smoke detector
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      description: What is it thinking about, or what just happened to it?
+      placeholder: The low-battery chirp at 3 a.m.
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: Form
+      description: Not sure? Leave it on free verse.
+      options:
+        - Free verse
+        - Rhyming couplets
+        - Haiku
+        - Limerick
+        - Nursery rhyme
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: tone
+    attributes:
+      label: Tone
+      description: Optional. A word or two.
+      placeholder: deadpan, tender, menacing
+  - type: input
+    id: must_include
+    attributes:
+      label: Must include
+      description: Optional. One word, phrase or image it has to have.
+      placeholder: a crow
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Anything else the poet should know, in a sentence or two.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: This will be public
+      description: Everything you write here is already public on GitHub. If the poem is published, your request becomes part of its signed record, which is meant to last and can't be edited afterwards.
+      options:
+        - label: My request and my GitHub username may be published with the poem for good.
+          required: true
+        - label: I haven't included anyone's private details.
+          required: true

@@ -1,0 +1,36 @@
+{
+  "schema": "fraglet-receipt/2",
+  "fragletc": "v0.20.0",
+  "procedure": "prompt.py",
+  "procedure_hash": "sha256:ab00e457d7a8a2d01c8e965bb60ace5d8158e156a4db8e1fdbd53c89503b85e3",
+  "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+  "image_digest": "sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+  "network": "none",
+  "stdin_mode": "none",
+  "params": {},
+  "inputs": {
+    "": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples": "sha256:0c79da02c1a7d8d39429549c8b9287ff8b6e9034d5e632227b8f7ec8db80bb40",
+    "issue": "sha256:0809130f60b1ef63ec9092d0cbfbfb99a9e8c7afb06821c2d15c7c68c03d1dbc",
+    "note": "sha256:40a0b8477ac3ad79dc497e00a8d2b30f6595b6b533cd5165765b3e4ede9d6424",
+    "previous": "sha256:b8df95bb44d5fa4eefe4e19182f2adc9abbc5ead091499f0a9687eab6048f8b2",
+    "template": "sha256:595ac47a932d95008320452833f89766c8563dab6ccf7e41fe8eec06657025d0"
+  },
+  "argv": [],
+  "env": [],
+  "memo_key": "sha256:4a19acb60ed3ce654f58c12de5754791018028b7256b26ef0ee7361f4c38716e",
+  "started": "2026-12-22T19:46:08.12167Z",
+  "finished": "2026-12-22T19:46:08.731736Z",
+  "exit_code": 0,
+  "stdout": {
+    "hash": "sha256:58790629d072825761ed7ce37721a4aa5e721db30bfc2a17d7137faa2d2250df",
+    "bytes": 16
+  },
+  "stderr": {
+    "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "outputs": {
+    "prompt.md": "sha256:6289d5f6fc234167f7659a42846ca46ab27e802b7b62ec5b28c8f571bbb767b2"
+  }
+}

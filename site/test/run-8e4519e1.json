@@ -1,0 +1,200 @@
+{
+  "v": 1,
+  "piece": "8e4519e117d741bb14ba95c3f1fce4f1c776a7e2f19edece8b6ae2921d0a0d50",
+  "title": "The Vacuum and Gary",
+  "page": "https://slop.ofthemachine.com/p/8e4519e1/",
+  "steps": [
+    {
+      "step": "01-prompt",
+      "kind": "pure",
+      "tool": "poetry/prompt",
+      "title": "Prompt",
+      "does": "Turns the request into the exact words to put to the model.",
+      "script": {
+        "file": "prompt.py",
+        "sha256": "ab00e457d7a8a2d01c8e965bb60ace5d8158e156a4db8e1fdbd53c89503b85e3"
+      },
+      "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+      "network": "none",
+      "params": {},
+      "inputs": {
+        "examples": {
+          "sha256": "0c79da02c1a7d8d39429549c8b9287ff8b6e9034d5e632227b8f7ec8db80bb40",
+          "name": "examples"
+        },
+        "issue": {
+          "sha256": "0809130f60b1ef63ec9092d0cbfbfb99a9e8c7afb06821c2d15c7c68c03d1dbc",
+          "name": "issue"
+        },
+        "note": {
+          "sha256": "40a0b8477ac3ad79dc497e00a8d2b30f6595b6b533cd5165765b3e4ede9d6424",
+          "name": "note"
+        },
+        "previous": {
+          "sha256": "b8df95bb44d5fa4eefe4e19182f2adc9abbc5ead091499f0a9687eab6048f8b2",
+          "name": "previous"
+        },
+        "template": {
+          "sha256": "595ac47a932d95008320452833f89766c8563dab6ccf7e41fe8eec06657025d0",
+          "name": "template"
+        }
+      },
+      "gave": {
+        "exit": 0,
+        "stdout": "58790629d072825761ed7ce37721a4aa5e721db30bfc2a17d7137faa2d2250df",
+        "outputs": {
+          "prompt.md": "6289d5f6fc234167f7659a42846ca46ab27e802b7b62ec5b28c8f571bbb767b2"
+        }
+      }
+    },
+    {
+      "step": "02-write",
+      "kind": "world",
+      "tool": "poetry/ask",
+      "title": "Write",
+      "does": "Asks an AI model for an answer and keeps everything about it.",
+      "script": {
+        "file": "ask.py",
+        "sha256": "2be6daaeb44770db88eed9cff17a185ef944db47ba66a37f52e043d73ff670a5"
+      },
+      "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+      "network": "required",
+      "params": {
+        "max_tokens": "600",
+        "model": "qwen/qwen4-35b-a3b",
+        "params": "{\"reasoning_effort\":\"none\"}",
+        "seed": "803",
+        "temperature": "0.9"
+      },
+      "inputs": {
+        "prompt": {
+          "sha256": "6289d5f6fc234167f7659a42846ca46ab27e802b7b62ec5b28c8f571bbb767b2",
+          "name": "prompt.md",
+          "from": {
+            "step": "01-prompt",
+            "output": "prompt.md"
+          }
+        },
+        "system": {
+          "sha256": "211b43e3ffb7b25cd36810a237cfc1469d012498f6491e99d42e825352dfd164",
+          "name": "system"
+        },
+        "weights": {
+          "sha256": "f46eea6296437b06a342773cee8dc15e78e952cbd90e685217d339c5b7d0a061",
+          "name": "weights"
+        }
+      },
+      "gave": {
+        "exit": 0,
+        "stdout": "02cee3c5a0256c4c285af2710dbd97f1ed3ac26a3e5ebc892011567711aabbf3",
+        "outputs": {
+          "model-request.json": "d4ec8263cc51a3e11d161e3eca2d09f09ea9b085c37a08a63e03f57b0e7b5103",
+          "model-response.json": "27287c4f17758552e0987672ae5d4329257f81910f8f7c82fb8b54ba1e78949d",
+          "model.json": "e30b1912366b3442abdb0d57de6db491695ae14c98b3ec423ddd6b732582444d",
+          "response.md": "ea8467d9e483645a59256521a58913eb48a426275fc55db5741949060066aaad"
+        }
+      }
+    },
+    {
+      "step": "03-repeat",
+      "kind": "world",
+      "tool": "poetry/ask",
+      "title": "Repeat",
+      "does": "Asks an AI model for an answer and keeps everything about it.",
+      "script": {
+        "file": "ask.py",
+        "sha256": "2be6daaeb44770db88eed9cff17a185ef944db47ba66a37f52e043d73ff670a5"
+      },
+      "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+      "network": "required",
+      "params": {
+        "max_tokens": "600",
+        "model": "qwen/qwen4-35b-a3b",
+        "params": "{\"reasoning_effort\":\"none\"}",
+        "seed": "803",
+        "temperature": "0.9"
+      },
+      "inputs": {
+        "prompt": {
+          "sha256": "6289d5f6fc234167f7659a42846ca46ab27e802b7b62ec5b28c8f571bbb767b2",
+          "name": "prompt.md",
+          "from": {
+            "step": "01-prompt",
+            "output": "prompt.md"
+          }
+        },
+        "system": {
+          "sha256": "211b43e3ffb7b25cd36810a237cfc1469d012498f6491e99d42e825352dfd164",
+          "name": "system"
+        },
+        "weights": {
+          "sha256": "f46eea6296437b06a342773cee8dc15e78e952cbd90e685217d339c5b7d0a061",
+          "name": "weights"
+        }
+      },
+      "gave": {
+        "exit": 0,
+        "stdout": "02cee3c5a0256c4c285af2710dbd97f1ed3ac26a3e5ebc892011567711aabbf3",
+        "outputs": {
+          "model-request.json": "d4ec8263cc51a3e11d161e3eca2d09f09ea9b085c37a08a63e03f57b0e7b5103",
+          "model-response.json": "d25ccf939608f3ea3a424b1c48606244fd298d822c9313dcf3f137a74acdde18",
+          "model.json": "e30b1912366b3442abdb0d57de6db491695ae14c98b3ec423ddd6b732582444d",
+          "response.md": "ea8467d9e483645a59256521a58913eb48a426275fc55db5741949060066aaad"
+        }
+      }
+    },
+    {
+      "step": "04-compare",
+      "kind": "pure",
+      "tool": "poetry/compare",
+      "title": "Compare",
+      "does": "Checks whether the model gave the same answer twice, byte for byte.",
+      "script": {
+        "file": "compare.py",
+        "sha256": "231a57ee0cdf886ad6771df65ea0dc7d688c3a1e92574188d48c367aed34452e"
+      },
+      "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+      "network": "none",
+      "params": {},
+      "inputs": {
+        "first": {
+          "sha256": "ea8467d9e483645a59256521a58913eb48a426275fc55db5741949060066aaad",
+          "name": "response.md",
+          "from": {
+            "step": "02-write",
+            "output": "response.md"
+          }
+        },
+        "second": {
+          "sha256": "ea8467d9e483645a59256521a58913eb48a426275fc55db5741949060066aaad",
+          "name": "response.md",
+          "from": {
+            "step": "02-write",
+            "output": "response.md"
+          }
+        }
+      },
+      "gave": {
+        "exit": 0,
+        "stdout": "a16af53a53d2ff40a2b6e556e82355d03a8d705d01df43525cbd89d8a5666432",
+        "outputs": {
+          "repeat.json": "b9fcf2760da62e9bc99c69679300465d814e167cc056f775b2a9a9f89faebb46"
+        }
+      }
+    }
+  ],
+  "store": [
+    "0809130f60b1ef63ec9092d0cbfbfb99a9e8c7afb06821c2d15c7c68c03d1dbc",
+    "0c79da02c1a7d8d39429549c8b9287ff8b6e9034d5e632227b8f7ec8db80bb40",
+    "211b43e3ffb7b25cd36810a237cfc1469d012498f6491e99d42e825352dfd164",
+    "231a57ee0cdf886ad6771df65ea0dc7d688c3a1e92574188d48c367aed34452e",
+    "2be6daaeb44770db88eed9cff17a185ef944db47ba66a37f52e043d73ff670a5",
+    "40a0b8477ac3ad79dc497e00a8d2b30f6595b6b533cd5165765b3e4ede9d6424",
+    "595ac47a932d95008320452833f89766c8563dab6ccf7e41fe8eec06657025d0",
+    "6289d5f6fc234167f7659a42846ca46ab27e802b7b62ec5b28c8f571bbb767b2",
+    "ab00e457d7a8a2d01c8e965bb60ace5d8158e156a4db8e1fdbd53c89503b85e3",
+    "b8df95bb44d5fa4eefe4e19182f2adc9abbc5ead091499f0a9687eab6048f8b2",
+    "ea8467d9e483645a59256521a58913eb48a426275fc55db5741949060066aaad",
+    "f46eea6296437b06a342773cee8dc15e78e952cbd90e685217d339c5b7d0a061"
+  ]
+}

@@ -1,0 +1,57 @@
+#!/usr/bin/env -S fragletc --image ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522
+#: d=Turns the request into the exact words to put to the model. It fills in a template and adds example poems for the voice; for a redraft, also the last draft and what the approver asked to change.
+#: when=Use when the poetry agent has an approved request and needs the exact words to put to a model.
+#: network=none
+#: stdin=none
+#: param=issue:file:required:d=The issue as GitHub gives it (JSON: title, body)
+#: param=template:file:required:d=The prompt with {form} {machine} {subject} {extras} {examples} to fill
+#: param=examples:file:required:d=Poems that show the voice
+#: param=previous:file:d=The draft being changed
+#: param=note:file:d=What the editor wants changed in it
+#: output=prompt.md
+import json
+import os
+import re
+
+
+def read(name):
+    path = os.environ.get(name)
+    return open(path, encoding="utf-8").read() if path else ""
+
+
+issue = json.loads(read("ISSUE"))
+# The form's answers, by heading ("### Machine" -> machine); a blank one is none.
+answers = {}
+for part in re.split(r"^### ", (issue.get("body") or "").replace("\r\n", "\n"), flags=re.M)[1:]:
+    heading, _, answer = part.partition("\n")
+    if answer.strip() not in ("", "_No response_"):
+        answers[heading.strip().lower()] = answer.strip()
+
+# What they called it, after the form's own "Poem: ".
+called = re.sub(r"^\s*poem:\s*", "", issue["title"], flags=re.I).strip()
+extras = f"Title asked for: {called}\n" if called and "subject" in answers else ""
+extras += "".join(f"{label}: {answers[k]}\n" for k, label in [("tone", "Tone"), ("must include", "Must include"), ("notes", "Notes")] if k in answers)
+fill = {
+    "form": answers.get("form", "poem").lower(),
+    "machine": answers.get("machine", "machine").lower(),
+    "subject": answers.get("subject", issue["title"]),
+    "extras": extras,
+    "examples": read("EXAMPLES"),
+}
+# One pass, so a request that contains "{examples}" stays words.
+prompt = re.sub(r"\{(\w+)\}", lambda m: fill[m[1]], read("TEMPLATE"))
+if read("NOTE"):
+    # The request names what the note may want gone, so say which wins: told only
+    # what to change, the model kept to the request half the time.
+    # Joined line by line: fragletc indents the script, and a longer string with it.
+    prompt = "\n\n".join([
+        prompt.rstrip(),
+        "You already wrote this draft:",
+        read("PREVIOUS").strip(),
+        "The editor read it and wants it changed. The editor's note:",
+        read("NOTE").strip(),
+        "Write a new version that does what the note says. The note comes before the request above: where they disagree, about a name, a subject, a title or a form, follow the note. Do not just swap words in the old draft. Write new lines wherever the note changes what the poem is about or how it sounds, and keep only the lines that still belong. Give the whole poem.",
+    ]) + "\n"
+with open("/output/prompt.md", "w", encoding="utf-8") as f:
+    f.write(prompt)
+print(f"{len(prompt)} characters")
