@@ -1,0 +1,16 @@
+#!/usr/bin/env -S fragletc --image ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522
+#: d=Checks whether the model gave the same answer twice, byte for byte. Asked moments apart of one server, it shows that the seed and settings decided the answer, not that another machine or another day would give it.
+#: when=Use after asking a model the same thing twice with one seed.
+#: network=none
+#: stdin=none
+#: param=first:file:required:d=The first answer
+#: param=second:file:required:d=The second answer
+#: output=repeat.json
+import hashlib
+import json
+import os
+
+first, second = (hashlib.sha256(open(os.environ[n], "rb").read()).hexdigest() for n in ("FIRST", "SECOND"))
+with open("/output/repeat.json", "w") as f:
+    json.dump({"same": first == second, "first": first, "second": second}, f, indent=2)
+print("the same, byte for byte" if first == second else "different")

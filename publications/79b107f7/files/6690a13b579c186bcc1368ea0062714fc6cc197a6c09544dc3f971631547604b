@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-ka0rgm1phsmwa2ocdw3sh",
+  "object": "chat.completion",
+  "created": 1797989357,
+  "model": "qwen/qwen4-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Title: The Tree They Brought Inside\n\nThey brought me in from the cold,\nplastic green and perfect,\nnot quite needing water.\nI stood there shedding,\nshedding needles on the carpet,\nevery one of them a small green lie.\nThe cat did not know I was not real.\nThe cat knew a tree when it saw one.\nIt bit the lowest branch first.\nThen the trunk. Then the lights.\nIt ate my tinsel like a ribbon worm.\nIt ate my ornaments, the glass ones,\nCRUNCH,\nand then the plastic ones,\na different kind of crunch.\nThe dog ate nothing but watched,\nwhich is worse.\nThey wrapped me up in paper\nand put me back on the stand.\nBy February I was just a pile\nin the recycling bin outside,\nthe cat sleeping on top of me,\nstill biting,\nstill trying to eat\nwhat it could never swallow.",
+        "reasoning_content": "",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1206,
+    "completion_tokens": 202,
+    "total_tokens": 1408,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 29.19426020510057,
+    "time_to_first_token": 0.100419,
+    "generation_time": 6.985334,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "qwen4exp",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 8192
+  },
+  "runtime": {
+    "name": "llama.cpp-mac-arm64-apple-metal-advsimd",
+    "version": "2.89.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

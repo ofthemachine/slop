@@ -1,0 +1,43 @@
+{
+  "schema": "fraglet-receipt/2",
+  "fragletc": "v0.20.0",
+  "procedure": "ask.py",
+  "procedure_hash": "sha256:2be6daaeb44770db88eed9cff17a185ef944db47ba66a37f52e043d73ff670a5",
+  "image": "ofthemachine/python3@sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+  "image_digest": "sha256:a015b4f9f0e7c1648f8fcd4164f6a296dd3c9189404f88f333a9764d08d13522",
+  "network": "required",
+  "stdin_mode": "none",
+  "params": {
+    "max_tokens": "600",
+    "model": "qwen/qwen4-35b-a3b",
+    "params": "{\"reasoning_effort\":\"none\"}",
+    "seed": "301",
+    "temperature": "0.9"
+  },
+  "inputs": {
+    "": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prompt": "sha256:3ba909efddb0b10b85399b53c2e9714c35c93dcd430241f5258114e2d74c0354",
+    "system": "sha256:211b43e3ffb7b25cd36810a237cfc1469d012498f6491e99d42e825352dfd164",
+    "weights": "sha256:f46eea6296437b06a342773cee8dc15e78e952cbd90e685217d339c5b7d0a061"
+  },
+  "argv": [],
+  "env": [],
+  "memo_key": "sha256:502ef0eee45bd754a363db1794289bd6955ac22e80c7f488b50bb350d79ca9c9",
+  "started": "2026-12-23T01:29:03.339889Z",
+  "finished": "2026-12-23T01:29:15.622539Z",
+  "exit_code": 0,
+  "stdout": {
+    "hash": "sha256:df9173decea57fb59acf160eea99e5faa30103d9e109f4c1e97b39f1ffc0a86e",
+    "bytes": 29
+  },
+  "stderr": {
+    "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "outputs": {
+    "model-request.json": "sha256:5fbc956a585e9a387af36f1cc67f3ee07048fd34f115cf7abd0cf73cd740dce7",
+    "model-response.json": "sha256:0f773308de01ff37b1cb8c168f6f085a31db341ef867e1d7dd69646ccbbdafb5",
+    "model.json": "sha256:e30b1912366b3442abdb0d57de6db491695ae14c98b3ec423ddd6b732582444d",
+    "response.md": "sha256:3cae663593e09134de1d616ae4238a7f60f914f05eafc65011e9a29780020e4b"
+  }
+}
