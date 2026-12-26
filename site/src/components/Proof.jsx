@@ -28,7 +28,7 @@ async function load(dir) {
   const [manifest, rowsText, roots] = await Promise.all([
     fetch(`/p/${dir}/publication.json`).then((r) => r.json()),
     fetch(`/p/${dir}/rows.jsonl`).then((r) => r.text()),
-    fetch(`/.well-known/publication-roots.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch(`/.well-known/publication-roots.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   const rows = rowsText.trim().split("\n").map((l) => JSON.parse(l));
   return { manifest, rows, roots, read: (h) => fetchBytes(`/f/${h}`) };
